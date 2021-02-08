@@ -10,7 +10,7 @@ Below is a curated list of useful Terraform Learn tutorials to help you begin bu
 
 `var.services` is a required variable for compatible modules.
 
-The variable below is the high level structure of `var.services`, and complete variable with all of the supported attributes can be found in the [variables.tf](https://github.com/hashicorp/consul-terraform-sync-template-module/blob/main/variables.tf) file in this template repository. It is a complex variable with nested attributes and may require transforming it to another data structure to better work with your module design and resources.
+The variable below is the high level structure of `var.services`. A complete variable with all of the supported attributes can be found in the [variables.tf](https://github.com/hashicorp/consul-terraform-sync-template-module/blob/main/variables.tf) file in this template repository. It is a complex variable with nested attributes and may require transforming it to another data structure to better work with your module design and resources. View [common transformations](https://github.com/hashicorp/consul-terraform-sync-template-module/wiki/Services-Variable-Transformations) for ideas to use in your module.
 
 ```hcl
 variable "services" {
