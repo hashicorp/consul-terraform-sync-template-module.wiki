@@ -183,7 +183,7 @@ variable "testProvider" {
         port    = 80
         meta = {}
         tags            = []
-        namespace       = null
+        namespace       = ""
         status          = "passing"
         node_id         = "node_a"
         node            = "foobar"
@@ -206,7 +206,7 @@ variable "testProvider" {
           foobar_meta_value = "baz"
         }
         tags            = ["tacos"]
-        namespace       = null
+        namespace       = ""
         status          = "passing"
         node_id         = "node_a"
         node            = "foobar"
@@ -231,7 +231,7 @@ variable "testProvider" {
           foobar_meta_value = "baz"
         }
         tags            = ["burrito"]
-        namespace       = null
+        namespace       = ""
         status          = "passing"
         node_id         = "node_b"
         node            = "foobarbaz"
