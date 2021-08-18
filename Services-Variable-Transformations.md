@@ -25,12 +25,6 @@ Map of service names to a list of service instances. This transformation is usef
 
 ```hcl
 locals {
-  # Create a map of service names to instance IDs to then build
-  # a map of service names to instances
-  service_ids = transpose({
-    for id, s in var.services : id => [s.name]
-  })
-
   # Group service instances by logical Consul service names
   # consul_services = {
   #   "app" = [
@@ -42,8 +36,7 @@ locals {
   #   ]
   # }
   consul_services = {
-    for name, ids in local.service_ids :
-      name => [for id in ids : var.services[id]]
+    for id, s in var.services : s.name => s...
   }
 }
 ```
@@ -64,16 +57,11 @@ resource "local_file" "services" {
 
 ```hcl
 locals {
-  service_ids = transpose({
-    for id, s in var.services : id => [s.name]
-  })
-
   # service_addresses = {
   #   "app" = ["192.168.10.10:8080"]
   # }
   service_addresses = {
-    for name, ids in local.service_ids :
-    name => [for id in ids : "${var.services[id].node_address}:${var.services[id].port}"]
+    for id, s in var.services : s.name => "${s.node_address}:${s.port}"...
   }
 }
 ```
